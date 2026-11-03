@@ -1,6 +1,6 @@
 hl.monitor({
   output = "eDP-1",
-  mode = "1920x1200",
+  mode = "preferred",
   position = "0x0",
   scale = 1.2,
 })
@@ -17,7 +17,8 @@ local fileManager = "nautilus"
 local menu = "wofi --show drun --conf ~/.config/wofi/config --style ~/.config/wofi/src/frappe/style.css"
 
 hl.on("hyprland.start", function()
-  hl.exec_cmd("waybar & hyprpaper ")
+  hl.exec_cmd("/bin/hyprpaper")
+  hl.exec_cmd("/bin/waybar")
 end)
 
 hl.env("XCURSOR_SIZE", "24")
@@ -109,7 +110,7 @@ hl.config({
 
 hl.config({
   misc = {
-    force_default_wallpaper = -1, -- Set to 0 or 1 to disable the anime mascot wallpapers
+    force_default_wallpaper = -1,  -- Set to 0 or 1 to disable the anime mascot wallpapers
     disable_hyprland_logo = false, -- If true disables the random hyprland logo / anime girl background. :(
   },
 })
@@ -265,3 +266,14 @@ hl.window_rule({
   move = "20 monitor_h-120",
   float = true,
 })
+
+-- Screenshots
+hl.env("HYPRSHOT_DIR", "/home/hugo/Pictures/Screenshots")
+
+-- Variante inspirée de macOS, sans conflit avec Super + Shift + [0-9]
+hl.bind(mainMod .. " + ALT + 3", hl.dsp.exec_cmd("hyprshot -m output"))
+hl.bind(mainMod .. " + ALT + 4", hl.dsp.exec_cmd("hyprshot -m region"))
+hl.bind(mainMod .. " + ALT + 5", hl.dsp.exec_cmd("hyprshot -m window"))
+
+-- Même sélection que Super + Alt + 4, mais sans sauvegarder le fichier
+hl.bind(mainMod .. " + ALT + CTRL + 4", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
